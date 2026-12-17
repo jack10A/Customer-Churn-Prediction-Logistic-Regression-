@@ -210,7 +210,7 @@ with left:
         )
     )
     gauge.update_layout(height=240, margin=dict(l=10, r=10, t=40, b=10))
-    st.plotly_chart(gauge, use_container_width=True)
+    st.plotly_chart(gauge, use_container_width=True, config={"displayModeBar": False})
     if has_truth:
         st.caption(f"Actually churned: {'yes' if int(row[TARGET]) == 1 else 'no'}")
     st.caption(f"Flagged at the {threshold:.0%} threshold: {'yes' if probability >= threshold else 'no'}")
@@ -239,7 +239,7 @@ with right:
         height=330,
         margin=dict(l=10, r=10, t=48, b=10),
     )
-    st.plotly_chart(bars, use_container_width=True)
+    st.plotly_chart(bars, use_container_width=True, config={"displayModeBar": False})
     st.caption(
         "Each bar is the feature's coefficient multiplied by its standardised value. "
         "They add up with the model's intercept to the customer's log-odds of churning."
@@ -288,7 +288,7 @@ if has_truth:
             yaxis_title="score",
             legend=dict(orientation="h", y=1.12),
         )
-        st.plotly_chart(line, use_container_width=True)
+        st.plotly_chart(line, use_container_width=True, config={"displayModeBar": False})
 else:
     st.caption("No Churn column in the uploaded file, so there is nothing to score the errors against.")
 
@@ -311,7 +311,7 @@ with col_roc:
             yaxis_title="true positive rate",
             legend=dict(orientation="h", y=1.12),
         )
-        st.plotly_chart(roc, use_container_width=True)
+        st.plotly_chart(roc, use_container_width=True, config={"displayModeBar": False})
         st.caption(
             f"Accuracy at 0.50 is {float(((scored['probability'] >= 0.5).astype(int) == truth).mean()):.1%}, "
             f"below the {float(1 - truth.mean()):.1%} you get by always answering 'stayed'. "
@@ -336,7 +336,7 @@ with col_coef:
         height=360,
         margin=dict(l=10, r=10, t=48, b=10),
     )
-    st.plotly_chart(coef_fig, use_container_width=True)
+    st.plotly_chart(coef_fig, use_container_width=True, config={"displayModeBar": False})
     st.caption(
         "Fit once on the 80% file. State is one-hot encoded, the rest are standardised, "
         "so a coefficient is the change in log-odds per standard deviation."
