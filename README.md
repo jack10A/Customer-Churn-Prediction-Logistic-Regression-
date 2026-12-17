@@ -39,9 +39,17 @@ Read the accuracy line carefully: **78.0% is below the 85.8% you get by answerin
 
 The threshold is a business decision, not a fixed number. At 0.30 the same model catches 84 of 95 churners with 256 false alarms; at 0.50 it catches 73 with 125. The app's slider draws both curves so the trade is visible before you pick.
 
+![The confusion matrix at 0.50 and the precision/recall trade-off as the threshold moves](screenshot-threshold.png)
+
 ## What pushed a prediction
 
 For a single customer the app shows each feature's contribution to the log-odds: the model coefficient multiplied by the feature's standardised value. The bars sum with the model's intercept to that customer's log-odds of churning, so nothing is hidden in a black box. A customer in Mississippi with an international plan and 236 day minutes gets 98.6%, and the chart shows that the plan, the state and the minutes are what did it.
+
+## The model itself
+
+The app also shows what the fitted model looks like: the ROC curve against a coin toss, and the twelve strongest coefficients out of the 71 encoded features.
+
+![ROC curve and the strongest coefficients](screenshot-model.png)
 
 ## The data
 
